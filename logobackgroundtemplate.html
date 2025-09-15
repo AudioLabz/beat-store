@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Audio Labz — Instrumental Store</title>
+  <meta name="description" content="Buy and license royalty-free instrumental beats. Stream previews, filter by genre/BPM/mood, and checkout — all in one sleek, single-file template." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:title" content="Audio Labz — Instrumental Store" />
+  <meta property="og:description" content="Browse and license instrumentals. Clean UI, custom player, and cart — ready to plug in your audio files." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/ffffff&text=Audio Labz" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicStore",
+    "name": "Audio Labz",
+    "url": "https://example.com",
+    "description": "Royalty-free instrumental beats and backing tracks",
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "name": "Exclusive License",
+        "price": "50"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      --bg:#0b1020;           /* Deep slate */
+      --card:#121a2f;         /* Card surface */
+      --muted:#223053;        /* Muted accents */
+      --text:#e6edf7;         /* Main text */
+      --subtle:#a6b1c9;       /* Secondary text */
+      --brand:#7c5cff;        /* Accent */
+      --brand-2:#19c7b1;      /* Secondary accent */
+      --danger:#ff6b6b;
+      --good:#16a34a;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: url('path/to/your/logo.jpg') no-repeat center center fixed; /* REPLACED */
+      background-size: cover; /* ADDED */
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .container{max-width:1200px;margin:0 auto;padding:24px;}
+    header{
+      display:flex;align-items:center;gap:16px;justify-content:space-between;margin-bottom:20px;
+    }
+    .logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    /* Removed .logo-badge and related styles as they are no longer needed for the SVG text logo */
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .search{position:relative;}
+    .search input{
+      width:320px; max-width:55vw;
+      background:rgba(255,255,255,.06); color:var(--text); border:1px solid rgba(255,255,255,.08);
+      padding:12px 40px 12px 14px; border-radius:12px; outline:none; transition:.2s border;
+    }
+    .search svg{position:absolute; right:10px; top:50%; transform:translateY(-50%); opacity:.7}
+    .pill{background:rgba(255,255,255,.06); padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.08)}
+    .cart-btn{cursor:pointer; position:relative}
+    .cart-count{position:absolute; top:-8px; right:-8px; background:var(--danger); color:white; font-size:12px; width:20px;height:20px;display:grid;place-items:center;border-radius:999px; box-shadow: var(--shadow)}
+
+    /* Filters */
+    .filters{display:grid; grid-template-columns: repeat(12,1fr); gap:12px; margin:12px 0 24px}
+    .filter{grid-column: span 3; background:var(--card); border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,.05)}
+    .filter label{display:block; font-size:12px; color:var(--subtle); margin-bottom:6px}
+    .filter select,.filter input{width:100%; background:#0e162b; color:var(--text); border:1px solid rgba(255,255,255,.08); padding:10px; border-radius:8px}
+    .filter input[type="range"]{padding:0}
+
+    /* Grid */
+    .grid{display:grid; grid-template-columns: repeat(12,1fr); gap:16px}
+    .track{grid-column: span 6; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); overflow:hidden; box-shadow: var(--shadow); position:relative}
+    .track-inner{display:grid; grid-template-columns: 90px 1fr; gap:14px; padding:14px}
+    .cover{width:90px;height:90px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg, rgba(124,92,255,.25), rgba(25,199,177,.25)); display:grid; place-items:center}
+    .cover svg{opacity:.8}
+    .meta{display:flex; flex-direction:column; gap:8px}
+    .title{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .title h3{margin:0; font-size:18px}
+    .badges{display:flex; gap:8px; align-items:center}
+    .badge{font-size:12px; color:var(--subtle); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.06); padding:4px 8px; border-radius:999px}
+    .wave{height:40px; background:linear-gradient(90deg, rgba(124,92,255,.25) 0%, rgba(25,199,177,.25) 100%); border-radius:10px; position:relative; overflow:hidden}
+    .wave .progress{position:absolute; top:0; left:0; height:100%; width:0%; background:linear-gradient(90deg, rgba(124,92,255,.55), rgba(25,199,177,.55))}
+
+    .controls{display:flex; align-items:center; gap:12px}
+    .btn{display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.07); color:var(--text); border:1px solid rgba(255,255,255,.1); padding:10px 12px; border-radius:12px; cursor:pointer; transition:.2s transform,.2s background}
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.12)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2)); border:none}
+    .price{margin-left:auto; font-weight:700}
+    audio{display:none}
+
+    .license{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .license select{background:#0e162b; color:var(--text); border:1px solid rgba(255,255,255,.08); padding:8px 10px; border-radius:8px}
+
+    /* Cart Drawer */
+    .drawer{position:fixed; right:0; top:0; height:100%; width:380px; max-width:100vw; background:var(--card); border-left:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); transform: translateX(100%); transition:.3s transform; z-index:50; display:flex; flex-direction:column}
+    .drawer.open{transform: translateX(0)}
+    .drawer header{padding:16px; border-bottom:1px solid rgba(255,255,255,.08)}
+    .drawer .items{padding:16px; flex:1; overflow:auto; display:flex; flex-direction:column; gap:12px}
+    .drawer .item{display:grid; grid-template-columns: 1fr auto; gap:8px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); padding:12px; border-radius:12px}
+    .drawer .totals{padding:16px; border-top:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03)}
+
+    .empty{opacity:.7; text-align:center; padding:24px}
+
+    /* Checkout Modal */
+    .modal{position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:60}
+    .modal.open{display:flex}
+    .sheet{background:var(--card); width:min(720px,95vw); border:1px solid rgba(255,255,255,.08); border-radius:18px; box-shadow: var(--shadow); overflow:hidden}
+    .sheet header{display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid rgba(255,255,255,.08)}
+    .sheet .content{padding:20px; display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+    .field{display:flex; flex-direction:column; gap:6px}
+    .field input{background:#0e162b; border:1px solid rgba(255,255,255,.08); color:var(--text); border-radius:10px; padding:10px}
+    .sheet footer{padding:16px 20px; display:flex; justify-content:flex-end; gap:10px; border-top:1px solid rgba(255,255,255,.08)}
+
+    /* Footer */
+    footer{margin:40px 0 20px; color:var(--subtle); text-align:center}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .track{grid-column: span 12}
+      .filters .filter{grid-column: span 6}
+      .sheet .content{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .filters .filter{grid-column: span 12}
+      .title h3{font-size:16px}
+      .search input{width:220px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-label="Audio Labz Home">
+        <svg width="250" height="80" viewBox="0 0 250 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <style type="text/css"><![CDATA[
+              @import url('https://fonts.googleapis.com/css2?family=Fugaz+One&display=swap');
+              .glow-text {
+                font-family: 'Fugaz One', sans-serif;
+                font-size: 45px; /* Adjusted size to fit header */
+                fill: #00ff66;
+                filter: url(#glow);
+              }
+            ]]></style>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" class="glow-text">
+            Audio Labz
+          </text>
+        </svg>
+      </div>
+
+      <div class="top-actions">
+        <div class="search" role="search">
+          <input id="search" type="search" placeholder="Search by title, tag, mood…" aria-label="Search tracks" />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" stroke="white" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <button class="pill" id="toggleTheme" aria-pressed="false" title="Toggle theme">🌗 Theme</button>
+        <button class="pill cart-btn" id="openCart" aria-haspopup="dialog" aria-controls="cartDrawer" title="Open cart">
+          🛒 Cart <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Filters">
+      <div class="filter">
+        <label for="genre">Genre</label>
+        <select id="genre">
+          <option value="">All</option>
+          <option>Hip-Hop</option>
+          <option>Trap</option>
+          <option>R&B</option>
+          <option>Pop</option>
+          <option>Lo-Fi</option>
+          <option>Electronic</option>
+          <option>Cinematic</option>
+        </select>
+      </div>
+      <div class="filter">
+        <label for="mood">Mood</label>
+        <select id="mood">
+          <option value="">All</option>
+          <option>Chill</option>
+          <option>Dark</option>
+          <option>Uplifting</option>
+          <option>Melancholic</option>
+          <option>Energetic</option>
+        </select>
+      </div>
+      <div class="filter">
+        <label for="bpm">Max BPM: <span id="bpmVal">200</span></label>
+        <input id="bpm" type="range" min="60" max="200" value="200" />
+      </div>
+      <div class="filter">
+        <label for="key">Key</label>
+        <select id="key">
+          <option value="">All</option>
+          <option>C minor</option>
+          <option>D major</option>
+          <option>E minor</option>
+          <option>F# minor</option>
+          <option>A minor</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite">
+      </section>
+
+    <footer>
+      <div>© <span id="year"></span> Audio Labz. You make the art. We make it painless to license.</div>
+    </footer>
+  </div>
+
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart">
+    <header>
+      <strong>🛒 Your Cart</strong>
+      <button class="pill" id="closeCart" aria-label="Close cart">Close</button>
+    </header>
+    <div class="items" id="cartItems"></div>
+    <div class="totals">
+      <div style="display:flex; justify-content:space-between; margin:6px 0"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+      <div style="display:flex; justify-content:space-between; margin:6px 0; color:var(--subtle)"><span>Tax (8%)</span><span id="tax">$0.00</span></div>
+      <div style="display:flex; justify-content:space-between; margin:10px 0; font-size:18px"><span>Total</span><strong id="total">$0.00</strong></div>
+      <div style="display:flex; gap:8px; align-items:center; margin-top:8px">
+        <input id="coupon" placeholder="Coupon code" aria-label="Coupon code" style="flex:1; background:#0e162b; color:var(--text); border:1px solid rgba(255,255,255,.08); padding:10px; border-radius:10px" />
+        <button class="btn" id="applyCoupon">Apply</button>
+      </div>
+      <button class="btn primary" id="checkout" style="width:100%; margin-top:12px">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout form">
+    <div class="sheet">
+      <header>
+        <strong>Secure Checkout</strong>
+        <button class="pill" id="closeCheckout" aria-label="Close checkout">Close</button>
+      </header>
+      <div class="content">
+        <div>
+          <div class="field"><label>Name</label><input id="name" placeholder="Your Name" required></div>
+          <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com" required></div>
+          <div class="field"><label>Card (demo)</label><input id="card" placeholder="4242 4242 4242 4242" inputmode="numeric"></div>
+          <div class="field"><label>Billing Address</label><input id="addr" placeholder="123 Anywhere St"></div>
+        </div>
+        <div>
+          <div style="background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); padding:12px; border-radius:12px">
+            <strong>Order Summary</strong>
+            <ul id="summary" style="list-style:none; padding:0; margin:10px 0; display:flex; flex-direction:column; gap:8px"></ul>
+            <div style="display:flex; justify-content:space-between; margin-top:10px"><span>Total</span><strong id="summaryTotal">$0.00</strong></div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <button class="btn" id="cancelCheckout">Cancel</button>
+        <button class="btn primary" id="payNow">Pay Now</button>
+      </footer>
+    </div>
+  </div>
+
+  <template id="trackTemplate">
+    <article class="track" role="article">
+      <div class="track-inner">
+        <div class="cover" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="white" stroke-opacity=".4" stroke-width="2"/>
+            <circle cx="12" cy="12" r="2" fill="white" fill-opacity=".8"/>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="title">
+            <h3 class="name">Title</h3>
+            <div class="badges">
+              <span class="badge bpm">120 BPM</span>
+              <span class="badge key">A minor</span>
+              <span class="badge genre">Hip-Hop</span>
+            </div>
+          </div>
+          <div class="wave" aria-hidden="true"><div class="progress"></div></div>
+          <div class="controls">
+            <button class="btn play" aria-label="Play preview">▶︎ Play</button>
+            <div class="license">
+              <label for="license" style="font-size:12px; color:var(--subtle)">License:</label>
+              <select class="licenseSelect" aria-label="License options">
+                <option value="exclusive">Exclusive — $50</option>
+              </select>
+            </div>
+            <span class="price">$50</span>
+            <button class="btn add">Add to Cart</button>
+            <audio preload="none" controls controlslist="nodownload noplaybackrate"></audio>
+          </div>
+        </div>
+      </article>
+  </template>
+
+  <script>
+    // ====== Demo Catalog ======
+    const CATALOG = [
+      {
+        id: 'bb-001',
+        title: 'Midnight Alley',
+        artist: 'Monochrome Keys',
+        genre: 'Lo-Fi', mood: 'Chill', key: 'A minor', bpm: 78,
+        tags: ['lofi','study','jazzy'],
+        previewUrl: 'path/to/your/ORCHISTRA TRAP.wav', // REPLACED
+        prices: { exclusive: 50 }
+      },
+      {
+        id: 'bb-002',
+        title: 'Neon Driver',
+        artist: 'Circuit Bloom',
+        genre: 'Electronic', mood: 'Energetic', key: 'D major', bpm: 128,
+        tags: ['synthwave','retro','uplifting'],
+        previewUrl: 'media/neon-driver-preview.mp3',
+        prices: { exclusive: 50 }
+      },
+      {
+        id: 'bb-003',
+        title: 'Cold Sparks',
+        artist: 'North District',
+        genre: 'Trap', mood: 'Dark', key: 'F# minor', bpm: 144,
+        tags: ['808','drill-adjacent','moody'],
+        previewUrl: 'media/cold-sparks-preview.mp3',
+        prices: { exclusive: 50 }
+      },
+      {
+        id: 'bb-004',
+        title: 'Paper Lanterns',
+        artist: 'Silver Harbor',
+        genre: 'Cinematic', mood: 'Uplifting', key: 'C minor', bpm: 110,
+        tags: ['orchestral','hopeful','build'],
+        previewUrl: 'media/paper-lanterns-preview.mp3',
+        prices: { exclusive: 50 }
+      },
+      {
+        id: 'bb-005',
+        title: 'Velvet Hour',
+        artist: 'Soft Static',
+        genre: 'R&B', mood: 'Melancholic', key: 'E minor', bpm: 92,
+        tags: ['smooth','sultry','sunday-night'],
+        previewUrl: 'media/velvet-hour-preview.mp3',
+        prices: { exclusive: 50 }
+      },
+      {
+        id: 'bb-006',
+        title: 'Sidewalk Superhero',
+        artist: 'Kick Snare',
+        genre: 'Hip-Hop', mood: 'Uplifting', key: 'A minor', bpm: 96,
+        tags: ['boom-bap','brassy','classic'],
+        previewUrl: 'media/sidewalk-superhero-preview.mp3',
+        prices: { exclusive: 50 }
+      }
+    ];
+
+    const TAX_RATE = 0.08;
+    const COUPONS = { "FRESH10": .10, "STUDENT15": .15 };
+
+    // ====== Utilities ======
+    const $ = (sel, parent=document) => parent.querySelector(sel);
+    const $$ = (sel, parent=document) => Array.from(parent.querySelectorAll(sel));
+    const fmt = (n) => `$${n.toFixed(2)}`;
+
+    // ====== Render Tracks ======
+    const grid = $('#grid');
+    const tpl = $('#trackTemplate');
+
+    function renderTracks(tracks){
+      grid.innerHTML = '';
+      if(!tracks.length){
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No matches. Maybe your taste is too niche? Try loosening filters.</div>`;
+        return;
+      }
+      tracks.forEach(t => {
+        const node = tpl.content.cloneNode(true);
+        const el = node.querySelector('.track');
+        el.dataset.genre = t.genre;
+        el.dataset.mood = t.mood;
+        el.dataset.key = t.key;
+        el.dataset.bpm = t.bpm;
+        el.dataset.tags = t.tags.join(',');
+
+        node.querySelector('.name').textContent = t.title;
+        node.querySelector('.bpm').textContent = `${t.bpm} BPM`;
+        node.querySelector('.key').textContent = t.key;
+        node.querySelector('.genre').textContent = t.genre;
+
+        const audio = node.querySelector('audio');
+        audio.src = t.previewUrl;
+        audio.setAttribute('aria-label', `Preview of ${t.title}`);
+
+        const licenseSelect = node.querySelector('.licenseSelect');
+        const priceEl = node.querySelector('.price');
+        const setPrice = () => { priceEl.textContent = fmt(t.prices[licenseSelect.value]); }
+        setPrice();
+        licenseSelect.addEventListener('change', setPrice);
+
+        // Player controls
+        const playBtn = node.querySelector('.play');
+        const progress = node.querySelector('.progress');
+        playBtn.addEventListener('click', () => {
+          // Pause others
+          $$('audio').forEach(a => { if(a!==audio){ a.pause(); a.currentTime = a.currentTime; }});
+          if(audio.paused){ audio.play(); playBtn.textContent = '⏸︎ Pause'; }
+          else { audio.pause(); playBtn.textContent = '▶︎ Play'; }
+        });
+        audio.addEventListener('timeupdate', () => {
+          const pct = (audio.currentTime / (audio.duration || 1)) * 100;
+          progress.style.width = pct + '%';
+        });
+        audio.addEventListener('ended', () => { playBtn.textContent = '▶︎ Play'; });
+
+        // Add to cart
+        node.querySelector('.add').addEventListener('click', () => {
+          addToCart({ id: t.id, title: t.title, license: licenseSelect.value, price: t.prices[licenseSelect.value] });
+        });
+
+        grid.appendChild(node);
+      });
+    }
+
+    // ====== Filters & Search ======
+    const controls = {
+      genre: $('#genre'), mood: $('#mood'), bpm: $('#bpm'), key: $('#key'), search: $('#search'), bpmVal: $('#bpmVal')
+    };
+    controls.bpm.addEventListener('input', () => controls.bpmVal.textContent = controls.bpm.value);
+
+    function applyFilters(){
+      const g = controls.genre.value; const m = controls.mood.value; const k = controls.key.value; const maxBpm = +controls.bpm.value; const q = controls.search.value.trim().toLowerCase();
+      const out = CATALOG.filter(t => (
+        (!g || t.genre===g) && (!m || t.mood===m) && (!k || t.key===k) && (t.bpm <= maxBpm) &&
+        (!q || [t.title, t.artist, t.key, t.genre, t.mood, ...t.tags].join(' ').toLowerCase().includes(q))
+      ));
+      renderTracks(out);
+    }
+    ['change','input','keyup'].forEach(evt => {
+      [controls.genre, controls.mood, controls.key, controls.bpm, controls.search].forEach(el => el.addEventListener(evt, applyFilters));
+    });
+
+    // ====== Cart Logic ======
+    const drawer = $('#cartDrawer');
+    const cartItemsEl = $('#cartItems');
+    const cartCount = $('#cartCount');
+    const subtotalEl = $('#subtotal');
+    const taxEl = $('#tax');
+    const totalEl = $('#total');
+
+    let CART = [];
+    let coupon = null;
+
+    function addToCart(item){
+      const existing = CART.find(i => i.id===item.id && i.license===item.license);
+      if(existing){ existing.qty = (existing.qty||1)+1; }
+      else { CART.push({...item, qty:1}); }
+      openCart();
+      updateCart();
+    }
+    function removeFromCart(index){ CART.splice(index,1); updateCart(); }
+
+    function updateCart(){
+      cartItemsEl.innerHTML = '';
+      if(!CART.length){
+        cartItemsEl.innerHTML = `<div class="empty">Your cart is tragically empty. Put some beats in it.</div>`;
+      }
+      let subtotal = 0;
+      CART.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700">${item.title}</div>
+            <div style="font-size:12px; color:var(--subtle); text-transform:capitalize">${item.license} license × ${item.qty}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px">
+            <div>${fmt(item.price * item.qty)}</div>
+            <button class="pill" aria-label="Decrease" title="Decrease">−</button>
+            <button class="pill" aria-label="Increase" title="Increase">+</button>
+            <button class="pill" aria-label="Remove" title="Remove">✕</button>
+          </div>
+        `;
+        const [dec, inc, del] = row.querySelectorAll('button');
+        del.addEventListener('click', () => removeFromCart(idx));
+        inc.addEventListener('click', () => { item.qty++; updateCart(); });
+        dec.addEventListener('click', () => { item.qty=Math.max(1,(item.qty||1)-1); updateCart(); });
+        cartItemsEl.appendChild(row);
+        subtotal += item.price * item.qty;
+      });
+
+      if(coupon){
+        const discount = subtotal * COUPONS[coupon];
+        subtotal -= discount;
+        // Show a tiny note
+        const note = document.createElement('div');
+        note.style.cssText = 'font-size:12px;color:var(--brand-2);margin:8px 0 0 16px';
+        note.textContent = `Coupon ${coupon} applied −${fmt(discount)}`;
+        cartItemsEl.appendChild(note);
+      }
+
+      const tax = subtotal * TAX_RATE;
+      const total = subtotal + tax;
+      cartCount.textContent = CART.reduce((n,i)=>n+(i.qty||1),0);
+      subtotalEl.textContent = fmt(subtotal);
+      taxEl.textContent = fmt(tax);
+      totalEl.textContent = fmt(total);
+    }
+
+    function openCart(){ drawer.classList.add('open'); $('#openCart').setAttribute('aria-expanded','true'); }
+    function closeCart(){ drawer.classList.remove('open'); $('#openCart').setAttribute('aria-expanded','false'); }
+
+    $('#openCart').addEventListener('click', openCart);
+    $('#closeCart').addEventListener('click', closeCart);
+
+    $('#applyCoupon').addEventListener('click', () => {
+      const code = ($('#coupon').value||'').trim().toUpperCase();
+      if(!code){ coupon = null; updateCart(); return; }
+      coupon = COUPONS[code] ? code : null;
+      if(!coupon) alert('Invalid code. Nice try.');
+      updateCart();
+    });
+
+    // ====== Checkout ======
+    const checkoutModal = $('#checkoutModal');
+    const summary = $('#summary');
+
+    function openCheckout(){
+      if(!CART.length){ alert('Cart empty. Add something first.'); return; }
+      summary.innerHTML = '';
+      let sum = 0;
+      CART.forEach(i=>{
+        const li = document.createElement('li');
+        li.textContent = `${i.title} — ${i.license} × ${i.qty}`;
+        summary.appendChild(li);
+        sum += i.price * i.qty;
+      });
+      if(coupon){
+        const discount = sum * COUPONS[coupon];
+        const li = document.createElement('li');
+        li.textContent = `Coupon ${coupon} applied −${fmt(discount)}`;
+        summary.appendChild(li);
+        sum -= discount;
+      }
+      const total = sum * (1+TAX_RATE);
+      $('#summaryTotal').textContent = fmt(total);
+      checkoutModal.classList.add('open');
+    }
+
+    function closeCheckout(){ checkoutModal.classList.remove('open'); }
+
+    $('#checkout').addEventListener('click', openCheckout);
+    $('#closeCheckout').addEventListener('click', closeCheckout);
+    $('#cancelCheckout').addEventListener('click', closeCheckout);
+
+    $('#payNow').addEventListener('click', () => {
+      const email = $('#email').value.trim();
+      if(!email){ alert('Enter your email so the licenses can magically arrive.'); return; }
+      // Simulate success
+      alert('Payment successful. Check your email for links & license files. (Demo state)');
+      // Reset
+      CART = []; coupon = null; updateCart(); closeCheckout(); closeCart();
+    });
+
+    // ====== Theming ======
+    const toggleTheme = $('#toggleTheme');
+    let dark = true;
+    toggleTheme.addEventListener('click', () => {
+      dark = !dark;
+      document.documentElement.style.filter = dark ? 'none' : 'invert(1) hue-rotate(180deg)';
+      toggleTheme.setAttribute('aria-pressed', String(!dark));
+    });
+
+    // ====== Init ======
+    (function init(){
+      $('#year').textContent = new Date().getFullYear();
+      renderTracks(CATALOG);
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
